@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Paddu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="https://fonts.cdnfonts.com/css/forte" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Forte', cursive;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  padding: 40px 30px;
+  border-radius: 24px;
+  max-width: 520px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  z-index: 2;
+  position: relative;
+}
+
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 90px;
+  justify-content: center;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1em;
+  cursor: pointer;
+  font-family: 'Forte', cursive;
+}
+
+.yes { background: #ff3b6b; color: white; }
+.no { background: white; color: #ff3b6b; }
+
+.tease {
+  position: absolute;
+  font-size: 1.2em;
+  animation: wiggle 1.2s infinite alternate;
+  cursor: pointer;
+  z-index: 5;
+}
+
+@keyframes wiggle {
+  0% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(0deg) translateY(-2px); }
+  100% { transform: rotate(2deg) translateY(0); }
+}
+
+/* Heart scene */
+.heart-container {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #ffb3c6, #ff5f8f);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.heart-glow {
+  position: relative;
+  animation: glow 1s infinite;
+  transition: 0.3s;
+}
+
+.heart-glow.fast {
+  animation: glow 0.5s infinite;
+}
+
+@keyframes glow {
+  0%,100% { filter: drop-shadow(0 0 15px rgba(255,0,0,0.6)); }
+  50% { filter: drop-shadow(0 0 40px rgba(255,0,0,1)); }
+}
+
+.heart {
+  font-size: 280px;
+  color: red;
+  animation: beat 1s infinite;
+  -webkit-text-stroke: 2px black;
+  transition: 0.3s;
+}
+
+.heart.fast {
+  animation: beat 0.5s infinite;
+}
+
+@keyframes beat {
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+.heart-text {
+  position: absolute;
+  width: 100%;
+  top: 42%;
+  left: 0;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.love-big {
+  margin-top: 20px;
+  font-size: 1.7em;
+}
+
+/* Floating effects */
+.float-up, .party-down, .snow, .burst-heart {
+  position: absolute;
+  pointer-events: none;
+  animation: wiggle 2s infinite alternate;
+}
+
+.float-up { animation: floatUp linear forwards, wiggle 2s infinite alternate; }
+.party-down, .snow { animation: fallDown linear forwards, wiggle 2s infinite alternate; }
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(-120vh); opacity:0; }
+}
+@keyframes fallDown {
+  from { transform: translateY(0); opacity:1; }
+  to { transform: translateY(120vh); opacity:0; }
+}
+
+.burst-heart {
+  animation: burst 1.2s forwards, wiggle 1s infinite alternate;
+  z-index: 10;
+}
+
+@keyframes burst {
+  from { transform: scale(0.4); opacity:1; }
+  to { transform: translate(var(--x), var(--y)) scale(1.3); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="page1">
+  <h1>Hi Paddu 💖 There’s something about you that makes my heart feel calm and excited at the same time</h1>
+
+  <div id="pickup">
+    “Paddu, your smile is my favorite place to get lost.<br>
+    Your dimples steal my breath, your lips hold my peace,<br>
+    and your hair feels like home.”
+  </div>
+
+  <h2>Will you be My Valentine 💓</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClicked()">Yes 😍</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const teaseTexts = [
+  "Can't touch this 😜","Don't make me sad 😢","Try again 😉","Be Quick ⚡",
+  "That's too late ⏰","Keep trying 😎","Make a right choice 💡","You don't have any option 😏"
+];
+
+let teaseIndex = 0;
+let teaseEl = null;
+const noBtn = document.getElementById("noBtn");
+const pickup = document.getElementById("pickup");
+
+function showTeaseAroundPickup() {
+  if (teaseEl) teaseEl.remove();
+  teaseEl = document.createElement("div");
+  teaseEl.className = "tease";
+  teaseEl.innerText = teaseTexts[teaseIndex];
+  teaseIndex = (teaseIndex + 1) % teaseTexts.length;
+
+  const rect = pickup.getBoundingClientRect();
+  const side = Math.floor(Math.random() * 4);
+  const gap = 14;
+  let x, y;
+
+  if (side === 0) { x = rect.left + Math.random() * rect.width; y = rect.top - gap; }
+  else if (side === 1) { x = rect.left + Math.random() * rect.width; y = rect.bottom + gap; }
+  else if (side === 2) { x = rect.left - gap; y = rect.top + Math.random() * rect.height; }
+  else { x = rect.right + gap; y = rect.top + Math.random() * rect.height; }
+
+  teaseEl.style.left = x + "px";
+  teaseEl.style.top = y + "px";
+
+  document.body.appendChild(teaseEl);
+  teaseEl.addEventListener("mouseenter", showTeaseAroundPickup);
+}
+
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.display = "none";
+  showTeaseAroundPickup();
+});
+
+function yesClicked() {
+  document.body.innerHTML = `
+  <div class="heart-container">
+    <div class="heart-glow" id="heartGlow">
+      <div class="heart" id="mainHeart">❤️</div>
+      <div class="heart-text">
+        You just made my heart the happiest place on earth, Paddu 💕
+      </div>
+    </div>
+    <div class="love-big">Love You Paddu 😘</div>
+  </div>`;
+
+  const glow = document.getElementById("heartGlow");
+  const heart = document.getElementById("mainHeart");
+
+  glow.addEventListener("mouseenter", ()=>{
+    glow.classList.add("fast");
+    heart.classList.add("fast");
+  });
+  glow.addEventListener("mouseleave", ()=>{
+    glow.classList.remove("fast");
+    heart.classList.remove("fast");
+  });
+
+  // Heart burst
+  for (let i = 0; i < 22; i++) {
+    const b = document.createElement("div");
+    b.className = "burst-heart";
+    b.innerText = "❤️";
+    b.style.left = window.innerWidth/2 + "px";
+    b.style.top = window.innerHeight/2 + "px";
+    b.style.setProperty("--x", (Math.random()*400 - 200) + "px");
+    b.style.setProperty("--y", (Math.random()*400 - 200) + "px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(), 1500);
+  }
+
+  setInterval(()=>{
+    const el=document.createElement("div");
+    el.className="float-up";
+    el.innerText=["💖","🎈","✨","💓"][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*window.innerWidth+"px";
+    el.style.bottom="0px";
+    el.style.fontSize=(14+Math.random()*20)+"px";
+    el.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),6000);
+  },250);
+
+  setInterval(()=>{
+    const p=document.createElement("div");
+    p.className="party-down";
+    p.innerText=["🎉","🎊","🥳"][Math.floor(Math.random()*3)];
+    p.style.left=Math.random()*window.innerWidth+"px";
+    p.style.top="0px";
+    p.style.fontSize=(16+Math.random()*20)+"px";
+    p.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),6000);
+  },350);
+
+  setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="snow";
+    s.innerText="❄️";
+    s.style.left=Math.random()*window.innerWidth+"px";
+    s.style.top="0px";
+    s.style.fontSize=(10+Math.random()*18)+"px";
+    s.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),8000);
+  },400);
+}
+</script>
+</body>
+</html>
